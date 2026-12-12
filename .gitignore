@@ -1,0 +1,7 @@
+third_party/
+proof/cpp/frozen-beat
+proof/unity-check/bin/
+proof/unity-check/obj/
+proof/video-frames/
+__pycache__/
+*.pyc

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scratch-prototype-converter: Scratch prototypes to C++ and Unity templates</title>
+<style>
+  body { margin:0; font-family: system-ui, sans-serif; color:#e8ecf6;
+         background: linear-gradient(100deg, #0a1a3a 0%, #141428 55%, #3a1208 100%);
+         min-height:100vh; }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 2rem; line-height:1.2; }
+  p { line-height:1.6; color:#c4cce0; }
+  video, img { width:100%; border-radius:12px; border:1px solid #ffffff2a; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:640px){ .grid{grid-template-columns:1fr;} }
+  code { background:#ffffff14; padding:2px 6px; border-radius:6px; }
+  a { color:#7fd0ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Rapid prototype in Scratch. Convert to production templates.</h1>
+  <p>scratch-prototype-converter parses a Scratch 3.0 project (.sb3) and emits
+  C++17 with raylib that compiles and runs, plus Unity C# MonoBehaviour
+  templates ready to finish in the editor. Design iteration stays fast and
+  visual in Scratch; the proven prototype converts instead of being rewritten
+  by hand, with Unity as the named production target.</p>
+
+  <h2>Proof video</h2>
+  <p>Conversion, compilation, the C++ build running headlessly at fixed
+  timestep, and Unity template generation. Captions state exactly what is
+  shown; the Unity compile check runs against an API stub, not the editor.</p>
+  <video controls preload="metadata" poster="frame300.png" src="proof-video.mp4"></video>
+
+  <h2>Converted sample running</h2>
+  <p>Frozen Beat: Hero with pen trail scoring on contact, Orb on glide patrol
+  broadcasting pulse, one clone alive. Frames captured from the compiled C++
+  binary, unedited.</p>
+  <div class="grid">
+    <img src="frame30.png" alt="Converted C++ build at frame 30">
+    <img src="frame300.png" alt="Converted C++ build at frame 300">
+  </div>
+
+  <h2>Use it</h2>
+  <p><code>python3 scratch2cpp.py project.sb3 -o converted</code> for C++,
+  <code>python3 unity_emitter.py project.sb3 -o unity-templates</code> for
+  Unity. Unsupported opcodes are reported explicitly, never silently dropped.</p>
+  <p>Source, tests, and honest limits:
+  <a href="https://github.com/Frozen-In-Flames/scratch-prototype-converter">
+  github.com/Frozen-In-Flames/scratch-prototype-converter</a></p>
+  <p>By Aries Drake Hilton (Frozen In Flames). Apache-2.0.</p>
+</main>
+</body>
+</html>
